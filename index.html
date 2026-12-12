@@ -3,13 +3,13 @@
   <meta charset="UTF-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1,user-scalable=no"
-  /><title>RIFT YARD | وسط المدينة</title
+  /><title>RIFT YARD | خليج المرجان</title
   ><link
     rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffbd20' d='M2 2h28v12H19v16h-6V14H2z'/%3E%3C/svg%3E"
   /><meta
     name="description"
-    content="استكشف المدينة ثلاثية الأبعاد مع مشاة يتفاعلون مع السيارات والدمار. قد السيارات وجرّب الحركة البطيئة."
+    content="استكشف خليج المرجان بالسيارة أو بالطيران. اعبر ٦ جسور وزُر المنارة والميناء ووسط المدينة."
   />
   <style>
     @font-face {
@@ -395,10 +395,37 @@
       .driving #rear{top:72px}
       .driving #dash{top:auto;bottom:12px;left:50%;right:auto;transform:translateX(-50%);width:140px}
     }
+    #atlasButton{position:absolute;top:23px;left:50%;transform:translateX(-50%);height:42px;width:auto;padding:0 14px;display:flex;gap:9px;border-bottom:2px solid #60d5cd}
+    #atlasButton svg{width:19px;height:19px;fill:none;stroke:#67efe3;stroke-width:1.8}
+    #atlasButton kbd{color:#121d22}
+    #atlas{background:#0c2330;color:white;width:min(94vw,540px,83vh);padding:16px;border:1px solid #699495;border-radius:16px;text-align:center;max-height:96vh}
+    #atlas::backdrop{background:#06151ec9}
+    #atlas h2{font-size:21px;margin:0;display:flex;align-items:center;justify-content:space-between}
+    #atlas #closeMap{padding:0;margin:0;width:34px;height:34px;font-size:22px}
+    #atlas p{margin:8px 0 0;font-size:14px}
+    #chart{position:relative;margin-top:10px;aspect-ratio:1;background:repeating-linear-gradient(0deg,#ffffff09 0 1px,transparent 1px 6%),repeating-linear-gradient(90deg,#ffffff09 0 1px,transparent 1px 6%),radial-gradient(#178e9c,#10516e);border-radius:10px;overflow:hidden}
+    #chart svg{width:100%;height:100%;display:block;stroke:none;fill:none}
+    #chart button{position:absolute;transform:translate(-50%,-50%);margin:0;padding:3px 6px;width:auto;height:auto;font-size:clamp(10px,2.7vw,14px);border-radius:5px;white-space:nowrap;background:#102633f2;color:white;border:1px solid #ffffff80;box-shadow:0 2px 5px #001b2c66}
+    #chart button:hover,#chart button:focus-visible{background:#27775e;border-color:white}
+    #here{position:absolute;pointer-events:none;width:18px;height:21px;background:#ffcb23;clip-path:polygon(50% 0,100% 100%,50% 78%,0 100%);z-index:2}
+    @media(max-width:880px){#atlasButton{top:107px;left:10px;transform:none;height:34px;font-size:13px;padding:0 9px}#atlasButton kbd{display:none}}
+    @media(max-height:480px){#atlasButton{top:8px;left:50%;transform:translateX(-50%)}#atlas{width:72vh;padding:8px}#chart button{font-size:10px}}
+    #radar{position:absolute;left:26px;bottom:66px;width:138px;height:138px;background:#09283b;border:4px solid #0e1b23;box-shadow:0 0 0 1.5px #efdfb9,0 6px 26px #0007;border-radius:50%;overflow:hidden}
+    #radar canvas{position:absolute;width:100%;height:100%}
+    #radar span{position:absolute;top:0;left:50%;transform:translateX(-50%);font:900 12px Arial;background:#111d28;padding:2px 4px;border-radius:3px;color:#ffe498}
+    #location{position:absolute;bottom:217px;left:25px;text-align:center;min-width:138px;font-size:17px;color:#fff7d0;filter:drop-shadow(1px 2px 2px #000);text-shadow:0 1px 4px black}
+    @media(max-width:880px),(pointer:coarse){#radar{bottom:192px;left:17px;width:90px;height:90px}#location{left:10px;bottom:286px;min-width:104px;font-size:13px}}
+    @media(max-height:570px){#radar,#location{display:none}}
+    #perspective{position:absolute;left:25px;top:137px;width:auto;height:36px;padding:0 10px;display:flex;gap:7px;font-size:14px}
+    .driving #perspective{display:none}
+    @media(max-width:880px),(pointer:coarse){#perspective{left:146px;top:107px;height:34px;font-size:13px}#perspective kbd{display:none}}
+    @media(max-height:480px){#perspective{left:10px;top:103px}}
   </style>
   <body>
     <canvas></canvas>
     <main>
+      <button id="atlasButton" aria-label="خريطة المدينة"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17 M15 5v17"/></svg>خريطة المدينة <kbd>M</kbd></button>
+      <button id="perspective" aria-pressed="false" title="تبديل المنظور V"><span>منظور ثالث</span><kbd>V</kbd></button>
       <header>
         <div id="goal">أسقط ٣ مبانٍ <b dir="ltr" id="pct">0%</b></div>
         <div><small>وسط المدينة</small><small id="count"></small></div>
@@ -462,6 +489,8 @@
           >ترميم
         </button>
       </div>
+      <button id="radar" aria-label="فتح خريطة الحي"><canvas width="280" height="280"></canvas><span>N</span></button>
+      <div id="location"></div>
       <footer>
         <span>RIFT <em>YARD</em></span>
       </footer>
@@ -478,6 +507,7 @@
         <button id="jump">↑</button><button id="hit">هدم</button>
       </div>
     </main>
+    <dialog id="atlas" aria-labelledby="mapName"><h2 id="mapName">خليج المرجان<button id="closeMap" aria-label="إغلاق الخريطة">×</button></h2><div id="chart"></div><p id="mapHint"></p></dialog>
     <dialog id="menu">
       <h1 id="title">استراحة</h1>
       <p id="info">
@@ -490,7 +520,7 @@
       ><button id="again">إعادة بناء المدينة</button>
     </dialog>
     <script
-      src="yard-6172ac8ee2.js"
+      src="yard-542079b6c5.js"
       onerror="
         document.querySelector('main').innerHTML = 'تعذّر التحميل، حدّث الصفحة'
       "
