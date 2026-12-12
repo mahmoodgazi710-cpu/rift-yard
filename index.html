@@ -362,6 +362,7 @@
       }
     }
     #rays{width:86px;font:bold 12px Arial;letter-spacing:.5px;white-space:nowrap;} @media(max-width:740px){#rays{width:66px;font-size:10px;}}
+    #inspect[hidden]{display:none} main:has(#inspect.on) #aim{visibility:hidden}
   </style>
   <body>
     <canvas></canvas>
@@ -400,7 +401,7 @@
             />
           </svg>
         </button>
-      <button id="rays" aria-label="تتبّع أشعة الانعكاسات" title="تتبّع أشعة الانعكاسات">ULTRA RT</button></aside>
+      <button id="rays" aria-label="تتبّع أشعة الانعكاسات" title="تتبّع أشعة الانعكاسات">ULTRA RT</button><button id="inspect" aria-label="معاينة المجسم" title="معاينة المجسم I"><svg viewBox="0 0 24 24"><path d="M12 3 3 8v9l9 5 9-5V8ZM3 8l9 5 9-5m-9 5v9"/></svg></button></aside>
       <svg id="aim" viewBox="0 0 30 30">
         <path d="M15 3v6m0 12v6M3 15h6m12 0h6" />
         <circle cx="15" cy="15" r="1" />
@@ -449,7 +450,7 @@
       ><button id="again">إعادة بناء المدينة</button>
     </dialog>
     <script
-      src="yard-027837a6b0.js"
+      src="yard-c5c95070e7.js"
       onerror="
         document.querySelector('main').innerHTML = 'تعذّر التحميل، حدّث الصفحة'
       "
