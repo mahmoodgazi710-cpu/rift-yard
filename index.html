@@ -363,6 +363,38 @@
     }
     #rays{width:86px;font:bold 12px Arial;letter-spacing:.5px;white-space:nowrap;} @media(max-width:740px){#rays{width:66px;font-size:10px;}}
     #inspect[hidden]{display:none} main:has(#inspect.on) #aim{visibility:hidden}
+
+    #ride {position:absolute;right:24px;bottom:26px;display:flex;gap:10px;align-items:center;padding:10px 14px;font-size:16px;border-left:3px solid var(--y);box-shadow:0 2px 9px #0004}
+    kbd{font:700 14px Arial;color:#131b20;background:var(--y);border-radius:4px;padding:4px 7px}
+    .driving :is(#aim,#tools,#fly,#inspect,#hint,header,#touch){display:none!important}
+    #dash {position:absolute;left:50%;transform:translateX(-50%);bottom:23px;background:var(--b);padding:11px 19px;border-radius:9px;border:1px solid #ffffff38;text-align:center;min-width:215px;box-shadow:0 4px 16px #0003}
+    #speedRow{display:flex;align-items:center;justify-content:center;gap:12px;direction:ltr}
+    #speedRow strong{font:italic 900 39px/1 Arial;font-variant-numeric:tabular-nums}
+    #gear{font:900 18px Arial;padding:6px 8px;background:var(--y);color:#151c1e;border-radius:4px}
+    #speedRow span{color:#c3d1d5;font:700 11px Arial;letter-spacing:1px}
+    #revTrack{margin:8px 0 2px;height:5px;background:#425258;direction:ltr;mask:repeating-linear-gradient(90deg,black 0 10px,transparent 10px 13px)}
+    #revs{height:100%;background:linear-gradient(to right,#61d5cf 0 53%,#ffce34 65% 84%,#fa634a 90%);transform-origin:left}
+    #driveHelp{margin-top:7px;color:#f6f7f7;white-space:nowrap;font-size:14px}
+    #pedals,#rear{display:none}
+    @media(pointer:coarse),(max-width:740px){
+      #ride{bottom:197px;right:13px;padding:10px 12px;font-size:15px}
+      #ride kbd,#driveHelp{display:none}
+      .driving #ride{top:12px;bottom:auto}
+      .driving #pad{bottom:22px}
+      #dash{bottom:auto;top:73px;right:12px;left:auto;transform:none;min-width:112px;padding:8px}
+      #speedRow{gap:6px} #speedRow strong{font-size:27px} #speedRow span{font-size:9px} #gear{font-size:13px;padding:5px}
+      .driving #rear{display:grid;position:absolute;top:145px;right:12px;padding:9px 15px;font-size:14px}
+      .driving #pedals{display:flex;align-items:end;gap:7px;position:absolute;right:14px;bottom:20px}
+      #pedals button{font:16px T,Arial;height:68px;width:65px;border-radius:13px}
+      #pedals #gas{height:98px;color:#141e1e;background:var(--y)}
+      #pedals #lock{position:absolute;bottom:78px;left:0;height:46px;font-size:14px}
+      #pedals button:active{transform:scale(.95);border-color:#fff}
+    }
+    @media(max-height:470px){
+      #ride{bottom:16px;right:12px}
+      .driving #rear{top:72px}
+      .driving #dash{top:auto;bottom:12px;left:50%;right:auto;transform:translateX(-50%);width:140px}
+    }
   </style>
   <body>
     <canvas></canvas>
@@ -433,6 +465,14 @@
       <footer>
         <span>RIFT <em>YARD</em></span>
       </footer>
+      <button id="ride" hidden><kbd>E</kbd><span id="rideLabel">ركوب السيارة</span><svg viewBox="0 0 24 24"><path d="M3 17v-6l3-6h12l3 6v6H3ZM3 11h18M6 14h2m8 0h2M5 17v3m14-3v3"/></svg></button>
+      <div id="dash" hidden>
+        <div id="speedRow"><b id="gear">D1</b><strong id="kmh">0</strong><span>KM/H</span></div>
+        <div id="revTrack"><div id="revs"></div></div>
+        <div id="driveHelp">W تسارع　 S فرامل ورجوع　 A D توجيه　 Space فرامل يد　 C نظرة للخلف</div>
+      </div>
+      <button id="rear">نظرة للخلف</button>
+      <div id="pedals"><button id="gas">بنزين</button><button id="brake">فرامل<br>رجوع</button><button id="lock">فرامل يد</button></div>
       <div id="pad"><span></span></div>
       <div id="touch">
         <button id="jump">↑</button><button id="hit">هدم</button>
@@ -441,7 +481,7 @@
     <dialog id="menu">
       <h1 id="title">استراحة</h1>
       <p id="info">
-        حرّك الفأرة أو اسحب للنظر حولك. اضغط باستمرار لاستخدام الأداة. بدّل
+        اقترب من سيارة واضغط E للركوب أو النزول عند التوقف. قد باستخدام WASD، واضغط Space لفرامل اليد وC للنظر للخلف. على الهاتف وجّه بالعصا واستخدم الدواسات.<br />حرّك الفأرة أو اسحب للنظر حولك. اضغط باستمرار لاستخدام الأداة. بدّل
         الأدوات بالأرقام أو عجلة الفأرة.<br />اضغط Space للقفز أو استمرّ بالضغط للطيران، وF للكاميرا الحرّة وG للغروب وT للحركة
         البطيئة وShift للركض. استهدف جانب مبنى لترى كيف يميل. اختر 2K للدقّة
         العالية أو AUTO للأداء المتكيّف.
@@ -450,7 +490,7 @@
       ><button id="again">إعادة بناء المدينة</button>
     </dialog>
     <script
-      src="yard-59dd1bf83b.js"
+      src="yard-0a5d270ee5.js"
       onerror="
         document.querySelector('main').innerHTML = 'تعذّر التحميل، حدّث الصفحة'
       "
