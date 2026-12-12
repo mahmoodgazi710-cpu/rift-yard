@@ -361,6 +361,7 @@
         top: 124px;
       }
     }
+    #rays{width:86px;font:bold 12px Arial;letter-spacing:.5px;white-space:nowrap;} @media(max-width:740px){#rays{width:66px;font-size:10px;}}
   </style>
   <body>
     <canvas></canvas>
@@ -399,7 +400,7 @@
             />
           </svg>
         </button>
-      </aside>
+      <button id="rays" aria-label="تتبّع أشعة الانعكاسات" title="تتبّع أشعة الانعكاسات">ULTRA RT</button></aside>
       <svg id="aim" viewBox="0 0 30 30">
         <path d="M15 3v6m0 12v6M3 15h6m12 0h6" />
         <circle cx="15" cy="15" r="1" />
@@ -448,7 +449,7 @@
       ><button id="again">إعادة بناء المدينة</button>
     </dialog>
     <script
-      src="yard-d0877a8d97.js"
+      src="yard-027837a6b0.js"
       onerror="
         document.querySelector('main').innerHTML = 'تعذّر التحميل، حدّث الصفحة'
       "
